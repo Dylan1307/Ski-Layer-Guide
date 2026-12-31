@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ski layer guide</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dbbcb9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ski guide">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'Schibsted Grotesk';src:url(fonts/schibsted-grotesk.woff2) format('woff2');font-weight:400 900;font-display:swap}
+/* One dark winter look: mountain on top, controls and outfit in the evergreen valley below */
+:root{--evergreen:#1d3439;--deep:#12262a;--teal:#044f64;--ice:#cad4eb;--blush:#dbbcb9;--mauve:#a092a9;--line:#3f585e;color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--evergreen);color:#fff;font:16px/1.4 'Schibsted Grotesk',system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom));background:linear-gradient(var(--blush),var(--blush)) top/100% env(safe-area-inset-top) no-repeat}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+input,button{font:inherit;color:#fff;box-sizing:border-box}
+a{color:var(--ice)}a:hover{color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:480px){main{padding-top:24px}.hero,.ghead{border-radius:20px 20px 0 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="viewOutfit">
+<style>
+.hero{position:relative;aspect-ratio:390/430;overflow:hidden;background:linear-gradient(var(--blush) 80%,var(--evergreen) 80%);color:var(--deep);container-type:inline-size}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;left:24px;top:5.6%;font-size:18px;font-weight:700}
+#temp{position:absolute;left:20px;top:12.6%;font-size:108px;font-size:27.7cqw;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--evergreen)}
+.place{position:absolute;width:92px;display:flex;flex-direction:column;gap:4px;color:#fff;font-size:14px;font-weight:600}
+.place input{width:100%;height:44px;padding:0 10px;border:1.5px solid var(--ice);border-radius:10px;background:var(--evergreen);font-size:18px;font-weight:700}
+.place input{-moz-appearance:textfield;appearance:textfield}
+.place input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.berg{left:70.3%;right:24px;width:auto;top:42.3%}.tal{left:24px;width:23.6cqw;top:70.7%}
+.midlabel{position:absolute;left:57%;top:64.9%;font-size:14px;font-weight:600;color:#fff}
+</style>
+<div class="hero">
+<svg aria-hidden="true" viewBox="0 0 390 430">
+<path d="M0 236L50 206L96 232L150 188L196 220L250 170L330 150L390 128V430H0Z" fill="#a092a9"/>
+<path d="M0 300L60 262L110 274L170 214L215 190L262 140L300 106L336 150L390 186V430H0Z" fill="#044f64"/>
+<path d="M300 106L336 150L390 186V430H330L306 300L322 210Z" fill="#0b6079"/>
+<path d="M300 106L262 140L238 165L260 159L274 172L290 152L308 174L322 158L348 166L336 150Z" fill="#cad4eb"/>
+<path d="M0 392L50 374L104 388L160 402L230 390L300 408L390 384V431H0Z" fill="#1d3439"/>
+<path d="M140 336L256 200" stroke="#cad4eb" stroke-width="2"/>
+<circle cx="140" cy="336" r="6" fill="#cad4eb"/><circle cx="256" cy="200" r="6" fill="#cad4eb"/>
+<path d="M198 268V278" stroke="#cad4eb" stroke-width="2"/>
+<rect x="185" y="278" width="26" height="24" rx="6" fill="#dbbcb9"/><rect x="189" y="282" width="18" height="9" rx="2" fill="#1d3439"/>
+</svg>
+<h1>What to wear skiing</h1>
+<div id="temp" aria-live="polite">−5°</div>
+<label class="place berg">Berg °C<input type="number" id="berg" min="-40" max="30" step="1" placeholder="–"></label>
+<label class="place tal">Tal °C<input type="number" id="tal" min="-40" max="30" step="1" placeholder="–"></label>
+<div class="midlabel">Mid-mountain</div>
+</div>
+
+<style>
+.valley{display:flex;flex-direction:column;gap:26px;padding:4px 24px 32px}
+#t{display:block;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#t::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--mauve)}
+#t::-moz-range-track{height:6px;border-radius:3px;background:var(--mauve)}
+#t::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border:0;border-radius:10px;background:var(--blush)}
+#t::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:10px;background:var(--blush)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--ice)}
+#range{margin-top:8px;color:#f0dcd9}
+</style>
+<div class="valley">
+<div>
+<input type="range" id="t" min="-15" max="10" step="1" value="-5" aria-label="Forecast temperature in degrees Celsius">
+<div class="ends"><span>−15°C</span><span>+10°C</span></div>
+<p id="range" aria-live="polite" hidden></p>
+</div>
+
+<style>
+.fc{display:flex;flex-direction:column;gap:8px}
+.fc label{font-size:14px;color:var(--ice)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#region{flex:1 1 130px;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--mauve);border-radius:10px;background:var(--deep)}
+.days{display:flex;border-radius:10px;background:var(--deep)}
+.days button{height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:600;cursor:pointer}
+.days button[aria-pressed="true"]{background:var(--blush);color:var(--evergreen)}
+#go{display:flex;align-items:center;height:44px;font-weight:600;text-underline-offset:4px}
+</style>
+<section class="fc">
+<label for="region">Ski region or bergfex link</label>
+<div class="row">
+<input type="text" id="region" placeholder="e.g. Flumserberg" autocomplete="off">
+<div class="days"><button type="button" id="d0">Today</button><button type="button" id="d1">Tomorrow</button></div>
+</div>
+<a id="go" href="https://www.bergfex.ch/" target="_blank" rel="noopener">Open forecast on bergfex</a>
+</section>
+
+<style>
+h2{margin-bottom:6px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:14px;min-height:52px;box-sizing:border-box;padding:6px 0;border-top:1px solid var(--line)}
+li strong{flex:1;min-width:0;overflow-wrap:anywhere;font-size:17px;font-weight:600;line-height:1.2}
+li small{font-size:14px;color:var(--ice)}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--b);color:var(--f)}
+.ic svg{width:28px;height:28px}
+.ic .cut{stroke:var(--b);stroke-width:1.2;fill:none}
+.ic .hole{fill:var(--b)}
+.ic .shade{fill:var(--b);opacity:.28}
+.base{--b:#dbbcb9;--f:#1d3439}.mid{--b:#cad4eb;--f:#1d3439}.puff{--b:#a092a9;--f:#12262a}.shell{--b:#0b6c88;--f:#fff}
+#note,.gap{color:#f0dcd9}
+</style>
+<section><h2>Upper body</h2><ol id="upper"></ol><p class="gap" id="upperGap" hidden></p></section>
+<section><h2>Lower body</h2><ol id="lower"></ol><p class="gap" id="lowerGap" hidden></p></section>
+<p id="note"></p>
+</div>
+</div>
+
+<div id="viewGear" hidden>
+<style>
+.ghead{position:relative;height:150px;overflow:hidden;background:linear-gradient(var(--blush) 80%,var(--evergreen) 80%);color:var(--deep)}
+.ghead svg{position:absolute;left:0;bottom:-1px;width:100%;height:100%}
+.ghead h1{position:absolute;left:24px;top:22px;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.03em;color:var(--evergreen)}
+.gbody{display:flex;flex-direction:column;gap:26px;padding:12px 24px 32px}
+.main-btn{height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--blush);color:var(--evergreen);font-weight:700;cursor:pointer}
+.quiet{height:48px;padding:0 18px;border:1.5px solid var(--mauve);border-radius:10px;background:none;font-weight:600;cursor:pointer}
+#status{color:#f0dcd9}
+#status:empty{display:none}
+.glist{list-style:none;margin:0;padding:0}
+.glist li{padding:0;min-height:0}
+.item{flex:1;min-width:0;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border:0;background:none;text-align:left;cursor:pointer}
+.item .ic{grid-row:1/3}
+.item b{font-size:17px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.item .ed{grid-row:1/3;grid-column:3;font-size:15px;font-weight:600;color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.meta{grid-column:2;font-size:14px;color:var(--ice);display:flex;flex-direction:column;gap:6px}
+.backup,#restoreBox{display:flex;flex-direction:column;gap:12px}
+.backup .quiet{flex:1 1 130px}
+.backup p{margin:0}
+#backupMsg:empty{display:none}
+.bar{display:block;position:relative;height:6px;border-radius:3px;background:var(--line)}
+.bar i{position:absolute;top:0;bottom:0;min-width:6px;border-radius:3px;background:var(--blush)}
+</style>
+<div class="ghead">
+<svg aria-hidden="true" viewBox="0 0 390 150" preserveAspectRatio="none">
+<path d="M0 104L50 84L96 100L150 72L196 92L250 58L330 46L390 32V150H0Z" fill="#a092a9"/>
+<path d="M0 126L60 106L120 114L190 92L250 66L300 30L336 62L390 86V150H0Z" fill="#044f64"/>
+<path d="M300 30L336 62L390 86V150H322L308 110Z" fill="#0b6079"/>
+<path d="M300 30L268 53L252 65L268 62L279 70L291 58L304 71L316 61L342 69L336 62Z" fill="#cad4eb"/>
+<path d="M0 134L60 126L130 134L210 128L300 138L390 126V150H0Z" fill="#1d3439"/>
+</svg>
+<h1 id="gearTitle" tabindex="-1">My gear</h1>
+</div>
+<div class="gbody" id="gearList">
+<p id="status" role="status"></p>
+<button type="button" class="main-btn" id="add">Add gear</button>
+<section><h2>Upper body</h2><ul class="glist" id="gUpper"></ul></section>
+<section><h2>Lower body</h2><ul class="glist" id="gLower"></ul></section>
+<section class="backup"><h2>Backup</h2>
+<p>Your gear is saved only on this phone. Save a copy to Files or iCloud Drive so you can restore it later.</p>
+<div class="actions"><button type="button" class="quiet" id="export">Save a backup</button><button type="button" class="quiet" id="import">Restore</button></div>
+<input type="file" id="file" accept=".json,application/json,text/plain" hidden aria-label="Backup file">
+<div id="restoreBox" hidden><p id="restoreText"></p><div class="actions"><button type="button" class="main-btn" id="restoreYes">Replace my gear</button><button type="button" class="quiet" id="restoreNo">Cancel</button></div></div>
+<p class="err" id="backupMsg" role="status"></p>
+</section>
+</div>
+
+<style>
+#form{gap:24px}
+#form fieldset{margin:0;padding:0;border:0;min-width:0}
+#form legend,.flabel{display:block;padding:0;margin-bottom:8px;font-size:16px;font-weight:700}
+#name{width:100%;height:48px;padding:0 12px;border:1.5px solid var(--mauve);border-radius:10px;background:var(--deep)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts label{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:4px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--deep);font-weight:600;font-size:15px;cursor:pointer}
+.opts.layers label{padding:6px}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts label:has(:checked){border-color:var(--blush);box-shadow:0 0 0 1.5px var(--blush)}
+.opts label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+#rangeText{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.dual{position:relative;height:44px;margin-top:6px}
+.dual span{position:absolute;top:19px;height:6px;border-radius:3px}
+.dual .track{left:0;right:0;background:var(--line)}
+#fill{background:var(--mauve)}
+.dual input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{height:6px;background:none}
+.dual input::-moz-range-track{height:6px;background:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:32px;height:32px;margin-top:-13px;border:0;border-radius:10px;background:var(--blush);cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:32px;height:32px;border:0;border-radius:10px;background:var(--blush);cursor:grab}
+.dual input:focus-visible{outline:none}
+.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff}
+.dual input:focus-visible::-moz-range-thumb{outline:3px solid #fff}
+.hint{margin-top:10px;font-size:15px;color:var(--ice)}
+.err{margin-top:8px;font-size:15px;font-weight:600;color:var(--blush)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions .main-btn{flex:1 1 140px}
+.main-btn:disabled{opacity:.6;cursor:default}
+</style>
+<form class="gbody" id="form" hidden novalidate>
+<div><label class="flabel" for="name">Name</label><input type="text" id="name" maxlength="40" autocomplete="off" placeholder="e.g. Merino top"><p class="err" id="eName" hidden>Enter a name.</p></div>
+<fieldset><legend>Where do you wear it?</legend>
+<div class="opts"><label><input type="radio" name="body" id="bUpper" value="upper">Upper body</label><label><input type="radio" name="body" id="bLower" value="lower">Lower body</label></div>
+<p class="err" id="eBody" hidden>Choose upper or lower body.</p></fieldset>
+<fieldset><legend>Which layer is it?</legend>
+<div class="opts layers" id="layers"></div>
+<p class="err" id="eLayer" hidden>Choose a layer.</p></fieldset>
+<fieldset><legend>Which temperatures is it for?</legend>
+<div id="rangeText" aria-live="polite"></div>
+<div class="dual"><span class="track"></span><span id="fill"></span>
+<input type="range" id="ra" min="-15" max="10" step="1" value="-15" aria-label="One end of the temperature range, in degrees Celsius">
+<input type="range" id="rb" min="-15" max="10" step="1" value="10" aria-label="Other end of the temperature range, in degrees Celsius"></div>
+<div class="ends"><span>−15°C</span><span>+10°C</span></div>
+<p class="hint" id="overlap"></p></fieldset>
+<p class="err" id="eSave" role="alert" hidden></p>
+<div class="actions"><button type="submit" class="main-btn" id="save">Save</button><button type="button" class="quiet" id="cancel">Cancel</button></div>
+<div id="removeBox"><button type="button" class="quiet" id="remove">Remove from my gear</button>
+<div id="confirm" hidden><p id="confirmText" style="margin-bottom:10px"></p><div class="actions"><button type="button" class="main-btn" id="removeYes">Remove</button><button type="button" class="quiet" id="removeNo">Keep it</button></div></div></div>
+</form>
+</div>
+</main>
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);border-top:1px solid var(--line)}
+nav div{max-width:430px;margin:auto;display:grid;grid-template-columns:1fr 1fr}
+nav a{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;font-weight:600;text-decoration:none;color:var(--ice);box-shadow:inset 0 3px transparent}
+nav a:focus-visible{outline-offset:-4px}
+nav a[aria-current]{color:var(--blush);box-shadow:inset 0 3px var(--blush)}
+nav svg{width:26px;height:26px}
+</style>
+<nav aria-label="Pages"><div>
+<a href="#outfit" id="tabOutfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 20L9 8L12 12L16 5L23 20Z" fill="currentColor"/><path d="M16 5L23 20H15L16.5 13Z" fill="#12262a" opacity=".28"/></svg>Outfit</a>
+<a href="#gear" id="tabGear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3L12 5.5L15.5 3L19 5L22 15L19 16L16.5 10V21H7.5V10L5 16L2 15L5 5Z" fill="currentColor"/><path d="M12 5.5L15.5 3L19 5L22 15L19 16L16.5 10V21H12Z" fill="#12262a" opacity=".28"/></svg>My gear</a>
+</div></nav>
+<script>
+// Clothing icons: angular shapes with a shaded right side, like the mountain
+const top_='M8.5 3L12 5.5L15.5 3L19 5L22 15L19 16L16.5 10V21H7.5V10L5 16L2 15L5 5Z';
+const topShade='M12 5.5L15.5 3L19 5L22 15L19 16L16.5 10V21H12Z';
+const jkt='M9 2H15L16 4.5L20 6.5L22.5 17L18.5 18L17.5 13V21.5H6.5V13L5.5 18L1.5 17L4 6.5L8 4.5Z';
+const jktShade='M12 2H15L16 4.5L20 6.5L22.5 17L18.5 18L17.5 13V21.5H12Z';
+const legs='M7 2H17L17.5 9L16.2 22H13L12 10L11 22H7.8L6.5 9Z';
+const legsShade='M12 2H17L17.5 9L16.2 22H13L12 10Z';
+const icon=(body,shade,cut,hole)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${body}" fill="currentColor"/><path class="shade" d="${shade}"/>${hole?`<path class="hole" d="${hole}"/>`:''}${cut?`<path class="cut" d="${cut}"/>`:''}</svg>`;
+const I={
+  std:icon(top_,topShade,''),
+  warm:icon(top_,topShade,'M7.5 12H16.5M7.5 15H16.5M7.5 18H16.5'),
+  r1:icon(jkt,jktShade,'M12 2V11.5M8 4.5L12 6.5L16 4.5'),
+  nf:icon(jkt,jktShade,'M12 2V21.5M8 4.5L12 6.5L16 4.5M4 10.5H20'),
+  nano:icon(jkt,jktShade,'M12 2V21.5M3 8H21M2.5 11.5H21.5M2 15H22M6.5 18.5H17.5'),
+  shell:icon('M12 1L16 3.5L16.5 6L20 7.5L22.5 18L18.5 19L17.5 14V22.5H6.5V14L5.5 19L1.5 18L4 7.5L7.5 6L8 3.5Z','M12 1L16 3.5L16.5 6L20 7.5L22.5 18L18.5 19L17.5 14V22.5H12Z','M12 8V22.5M8.5 16L10 18.5M15.5 16L14 18.5','M12 2.8L14.2 4.4L13.8 7L12 8.4L10.2 7L9.8 4.4Z'),
+  sb:icon(legs,legsShade,'M6.5 5H17.5'),
+  wb:icon(legs,legsShade,'M6.5 5H17.5M6 12H11.6M12.4 12H18M6 15H11.4M12.6 15H18M6 18H11.2M12.8 18H18'),
+  pants:icon('M6.5 2H17.5L20.5 22H13.5L12 10.5L10.5 22H3.5Z','M12 2H17.5L20.5 22H13.5L12 10.5Z','M5.5 5H18.5M7.8 8L6.4 19M16.2 8L17.6 19'),
+  lm:icon('M6.8 2H17.2L18.6 21.5H13.4L12 10.5L10.6 21.5H5.4Z','M12 2H17.2L18.6 21.5H13.4L12 10.5Z','M6.3 5H17.7M5.4 18.5H11M13 18.5H18.6'),
+  lp:icon('M6.5 2H17.5L20.5 22H13.5L12 10.5L10.5 22H3.5Z','M12 2H17.5L20.5 22H13.5L12 10.5Z','M5.5 5H18.5M5 8.5H19M4.5 12H11.7M12.3 12H19.5M4 15.5H11.2M12.8 15.5H20M3.5 19H10.8M13.2 19H20.5')
+};
+const L={base:'Base layer',mid:'Mid layer',puff:'Insulation',shell:'Shell'};
+const LAYERS=Object.keys(L);
+// Icons by where they fit; the first of each kind is used for new gear
+const FIT={'upper-base':['std','warm'],'upper-mid':['r1','nf'],'upper-puff':['nano'],'upper-shell':['shell'],'lower-base':['sb','wb'],'lower-mid':['lm'],'lower-puff':['lp'],'lower-shell':['pants']};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>(n<0?'−'+-n:n>0?'+'+n:'0')+'°';
+const span=(a,b)=>a===b?fmt(a)+'C':fmt(a)+' to '+fmt(b)+'C';
+function badge(g){
+  const fit=FIT[g.body+'-'+g.layer];
+  return `<span class="ic ${g.layer}">${I[fit.includes(g.icon)?g.icon:fit[0]]}</span>`;
+}
+
+// Gear is kept in this browser's local storage. The starter list is used the first time the app opens.
+const STARTER=[
+  {"id": "odlo-warm-top", "name": "Warm Odlo", "body": "upper", "layer": "base", "min": -15, "max": -5, "icon": "warm", "order": 1},
+  {"id": "odlo-standard-top", "name": "Standard Odlo", "body": "upper", "layer": "base", "min": -4, "max": 10, "icon": "std", "order": 2},
+  {"id": "north-face-fleece", "name": "North Face Fleece", "body": "upper", "layer": "mid", "min": -15, "max": -10, "icon": "nf", "order": 3},
+  {"id": "patagonia-fleece", "name": "Patagonia Fleece", "body": "upper", "layer": "mid", "min": -9, "max": 5, "icon": "r1", "order": 4},
+  {"id": "patagonia-down", "name": "Patagonia Down", "body": "upper", "layer": "puff", "min": -15, "max": 4, "icon": "nano", "order": 5},
+  {"id": "mammut-hardshell-jacket", "name": "Mammut Hardshell", "body": "upper", "layer": "shell", "min": -15, "max": 10, "icon": "shell", "order": 6},
+  {"id": "odlo-warm-bottoms", "name": "Warm Odlo", "body": "lower", "layer": "base", "min": -15, "max": 0, "icon": "wb", "order": 7},
+  {"id": "odlo-standard-bottoms", "name": "Standard Odlo", "body": "lower", "layer": "base", "min": 1, "max": 10, "icon": "sb", "order": 8},
+  {"id": "mammut-hardshell-pants", "name": "Mammut Hardshell", "body": "lower", "layer": "shell", "min": -15, "max": 10, "icon": "pants", "order": 9}
+];
+let gear=null,failed=false;
+const clean=(id,d)=>({id,name:String(d.name??'').slice(0,40),body:d.body==='lower'?'lower':'upper',layer:L[d.layer]?d.layer:'base',min:Number.isFinite(d.min)?d.min:-15,max:Number.isFinite(d.max)?d.max:10,icon:String(d.icon??''),order:Number.isFinite(d.order)?d.order:0});
+const sortGear=a=>a.sort((x,y)=>LAYERS.indexOf(x.layer)-LAYERS.indexOf(y.layer)||x.order-y.order||(x.id<y.id?-1:1));
+const worn=(t,body,layer)=>(gear||[]).filter(g=>g.body===body&&g.layer===layer&&t>=g.min&&t<=g.max);
+
+function tips(t){
+  const w=l=>worn(t,'upper',l)[0],all=l=>gear.filter(g=>g.body==='upper'&&g.layer===l),out=[];
+  if(t>0&&w('puff'))out.push(`Too warm? Take off the ${w('puff').name} first.`);
+  else if(t>5&&w('base')&&!w('mid'))out.push(`Too warm? Wear the polyester T-shirt instead of the ${w('base').name}.`);
+  const warmth=g=>g.min+g.max;
+  for(const l of['mid','puff']){
+    const x=!w(l)&&all(l).filter(g=>g.max<t).sort((a,b)=>b.max-a.max)[0];
+    if(x){out.push(`${t>5?'Chilly on the lift?':'Still cold?'} Add the ${x.name}${l==='puff'&&w('shell')?' under your '+w('shell').name:''}.`);return out.join(' ')}
+  }
+  for(const l of['mid','puff','base']){
+    const y=w(l),x=y&&all(l).filter(g=>!(t>=g.min&&t<=g.max)&&warmth(g)<warmth(y)).sort((a,b)=>warmth(b)-warmth(a))[0];
+    if(x){out.push(`Still cold? Wear the warmer ${x.name} instead of the ${y.name}.`);return out.join(' ')}
+  }
+  if(t<=0)out.push(worn(t,'lower','mid').length||worn(t,'lower','puff').length?'Still cold? Take warm-up breaks.':'Still cold? Your legs have the least insulation, so take warm-up breaks.');
+  return out.join(' ');
+}
+function render(){
+  const t=+$('t').value;
+  $('temp').textContent=fmt(t);
+  for(const body of['upper','lower']){
+    const gap=$(body+'Gap');
+    if(!gear){
+      $(body).innerHTML='';gap.hidden=false;
+      gap.textContent=failed?'Your saved gear couldn’t be read. Restore a backup in My gear.':'Loading your gear…';
+      continue;
+    }
+    // Pieces of the same layer that both fit this temperature are alternatives, never worn together
+    $(body).innerHTML=LAYERS.map(l=>worn(t,body,l)).filter(a=>a.length).map(a=>`<li>${badge(a[0])}<strong>${a.map(g=>esc(g.name)).join(' or ')}</strong><small>${L[a[0].layer]}</small></li>`).join('');
+    const miss=['base','shell'].filter(l=>!worn(t,body,l).length).map(l=>L[l].toLowerCase());
+    gap.hidden=!miss.length;
+    gap.textContent=miss.length?`You have no ${miss.join(' or ')} set for ${fmt(t)}C. Change the ranges in My gear.`:'';
+  }
+  $('note').textContent=gear?tips(t):'';
+}
+
+// My gear page
+let edit=null;
+const pct=n=>(n+15)*4;
+function renderGear(){
+  for(const [body,el] of[['upper','gUpper'],['lower','gLower']]){
+    const a=(gear||[]).filter(g=>g.body===body);
+    $(el).innerHTML=a.length?a.map(g=>`<li><button type="button" class="item" data-id="${esc(g.id)}">${badge(g)}<b>${esc(g.name)}</b><span class="meta"><span>${L[g.layer]}, ${span(g.min,g.max)}</span><span class="bar"><i style="left:${pct(g.min)}%;right:${100-pct(g.max)}%"></i></span></span><span class="ed">Edit</span></button></li>`).join(''):`<li><p style="padding:12px 0">${gear?'Nothing here yet.':failed?'Your saved gear couldn’t be read. Restore a backup in My gear.':'Loading your gear…'}</p></li>`;
+  }
+}
+const radio=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'';
+const ends=()=>{const a=+$('ra').value,b=+$('rb').value;return[Math.min(a,b),Math.max(a,b)]};
+function drawLayers(){
+  const body=radio('body')||'upper';
+  for(const l of LAYERS)$('pic-'+l).innerHTML=badge({body,layer:l,icon:edit?.icon});
+}
+$('layers').innerHTML=LAYERS.map(l=>`<label><input type="radio" name="layer" id="l-${l}" value="${l}"><span id="pic-${l}"></span>${L[l]}</label>`).join('');
+function drawForm(){
+  const [lo,hi]=ends(),body=radio('body'),layer=radio('layer');
+  $('rangeText').textContent=span(lo,hi);
+  $('fill').style.left=pct(lo)+'%';$('fill').style.right=100-pct(hi)+'%';
+  const same=(gear||[]).filter(g=>g.id!==edit?.id&&g.body===body&&g.layer===layer&&g.min<=hi&&g.max>=lo);
+  $('overlap').textContent=same.length?`${same.map(g=>`${g.name} is the same layer and covers ${span(Math.max(lo,g.min),Math.min(hi,g.max))} too.`).join(' ')} The guide will show them as alternatives there.`:'The guide suggests it when mid-mountain is in this range.';
+  drawLayers();
+}
+function openForm(g,draft){
+  edit=g||{};
+  const d=draft||g||{name:'',body:'',layer:'',min:-15,max:10};
+  $('gearTitle').textContent=g?'Edit gear':'Add gear';
+  $('name').value=d.name;
+  for(const e of document.querySelectorAll('input[name=body]'))e.checked=e.value===d.body;
+  for(const e of document.querySelectorAll('input[name=layer]'))e.checked=e.value===d.layer;
+  $('ra').value=d.min;$('rb').value=d.max;
+  for(const e of['eName','eBody','eLayer','eSave','confirm'])$(e).hidden=true;
+  $('removeBox').hidden=!g;$('remove').hidden=false;
+  $('gearList').hidden=true;$('form').hidden=false;
+  drawForm();
+}
+function closeForm(msg){
+  const id=edit?.id;edit=null;
+  $('gearTitle').textContent='My gear';$('form').hidden=true;$('gearList').hidden=false;
+  $('status').textContent=msg||'';
+  scrollTo(0,0);
+  if(id&&!msg)[...document.querySelectorAll('.item')].find(e=>e.dataset.id===id)?.focus();else $('gearTitle').focus({preventScroll:true});
+}
+// Saves the whole list on the phone, then shows it
+function store(list){
+  localStorage.setItem('ski-gear',JSON.stringify({version:1,gear:list}));
+  gear=sortGear(list);refresh();
+}
+function write(list,done){
+  try{store(list);closeForm(done)}
+  catch(e){$('eSave').textContent='That didn’t save. Your phone may be out of storage, or private browsing is on.';$('eSave').hidden=false}
+}
+$('add').addEventListener('click',()=>{openForm(null);scrollTo(0,0);$('name').focus()});
+$('viewGear').addEventListener('click',e=>{const b=e.target.closest('.item');if(b){openForm(gear.find(g=>g.id===b.dataset.id));scrollTo(0,0);$('gearTitle').focus({preventScroll:true})}});
+$('form').addEventListener('input',e=>{
+  if(e.target.id==='name'&&e.target.value.trim())$('eName').hidden=true;
+  if(e.target.name==='body')$('eBody').hidden=true;
+  if(e.target.name==='layer')$('eLayer').hidden=true;
+  drawForm();
+});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),body=radio('body'),layer=radio('layer'),[min,max]=ends();
+  $('eName').hidden=!!name;$('eBody').hidden=!!body;$('eLayer').hidden=!!layer;
+  if(!name)return $('name').focus();
+  if(!body)return $('bUpper').focus();
+  if(!layer)return $('l-base').focus();
+  const id=edit.id||'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const order=edit.id?edit.order:Math.max(0,...(gear||[]).map(g=>g.order))+1;
+  write([...gear.filter(g=>g.id!==id),{id,name,body,layer,min,max,icon:edit.icon||'',order}],`${name} is saved.`);
+});
+$('cancel').addEventListener('click',()=>closeForm());
+$('remove').addEventListener('click',()=>{$('confirmText').textContent=`Remove ${edit.name}? The guide will stop suggesting it.`;$('remove').hidden=true;$('confirm').hidden=false;$('removeNo').focus()});
+$('removeNo').addEventListener('click',()=>{$('confirm').hidden=true;$('remove').hidden=false;$('remove').focus()});
+$('removeYes').addEventListener('click',()=>{const g=edit;write(gear.filter(x=>x.id!==g.id),`${g.name} is removed.`)});
+
+function route(){
+  const g=location.hash==='#gear';
+  $('viewGear').hidden=!g;$('viewOutfit').hidden=g;
+  $('tabGear').toggleAttribute('aria-current',g);$('tabOutfit').toggleAttribute('aria-current',!g);
+  if(g)$('tabGear').setAttribute('aria-current','page');else $('tabOutfit').setAttribute('aria-current','page');
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+function refresh(){render();renderGear();if(edit)drawForm()}
+function readGear(text){
+  const d=JSON.parse(text),list=Array.isArray(d)?d:d.gear;
+  if(!Array.isArray(list)||list.some(g=>!g||typeof g.name!=='string'||!L[g.layer]))throw new Error('Not a gear backup');
+  return list.map((g,i)=>clean(String(g.id||'r'+i),g));
+}
+function connect(){
+  try{
+    const saved=localStorage.getItem('ski-gear');
+    gear=sortGear(saved?readGear(saved):STARTER.map(g=>({...g})));
+    refresh();
+  }catch(e){failed=true;refresh()}
+  navigator.storage?.persist?.().catch(()=>{});
+}
+
+// Backup
+let incoming=null;
+$('export').addEventListener('click',async()=>{
+  $('backupMsg').textContent='';
+  const name='ski-gear-'+new Date().toISOString().slice(0,10)+'.json';
+  const file=new File([JSON.stringify({version:1,gear},null,2)],name,{type:'application/json'});
+  if(navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+});
+$('import').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async()=>{
+  const f=$('file').files[0];$('file').value='';$('backupMsg').textContent='';$('restoreBox').hidden=true;
+  if(!f)return;
+  try{incoming=readGear(await f.text());$('restoreText').textContent=`This backup has ${incoming.length} items. Restoring it replaces the ${(gear||[]).length} items in your gear now.`;$('restoreBox').hidden=false}
+  catch(e){$('backupMsg').textContent='That file isn’t a gear backup. Choose a file that starts with ski-gear.'}
+});
+$('restoreNo').addEventListener('click',()=>{$('restoreBox').hidden=true});
+$('restoreYes').addEventListener('click',()=>{
+  try{store(incoming);failed=false;$('backupMsg').textContent='Your gear is restored.'}
+  catch(e){$('backupMsg').textContent='That didn’t save. Your phone may be out of storage.'}
+  $('restoreBox').hidden=true;
+});
+const likelyDay=()=>new Date().getHours()>=15?1:0;
+let day=likelyDay();
+function slug(v){
+  const m=v.match(/bergfex\.[a-z]+\/([^\/?#\s]+)/i);
+  if(m)return m[1];
+  return v.trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function link(){
+  const s=slug($('region').value);
+  $('go').href=s?`https://www.bergfex.ch/${s}/wetter/prognose/#day${day}`:'https://www.bergfex.ch/';
+  $('d0').setAttribute('aria-pressed',day===0);$('d1').setAttribute('aria-pressed',day===1);
+  try{localStorage.setItem('region',$('region').value)}catch(e){}
+}
+function estimate(){
+  const x=$('berg').value,y=$('tal').value;
+  $('range').hidden=true;
+  if(x===''||y==='')return;
+  const m=Math.floor((+x+ +y)/2),c=Math.max(-15,Math.min(10,m));
+  $('t').value=c;render();
+  if(c!==m){$('range').textContent=`Mid-mountain is about ${fmt(m)}C, outside this guide. Showing the outfit for ${fmt(c)}C.`;$('range').hidden=false}
+}
+function clearTemps(){$('berg').value='';$('tal').value='';$('range').hidden=true}
+$('t').addEventListener('input',()=>{clearTemps();render()});
+$('region').addEventListener('input',()=>{clearTemps();link()});
+$('d0').addEventListener('click',()=>{day=0;clearTemps();link()});
+$('d1').addEventListener('click',()=>{day=1;clearTemps();link()});
+$('berg').addEventListener('input',estimate);$('tal').addEventListener('input',estimate);
+// Coming back after a few hours: the old forecast no longer applies
+let left=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)left=Date.now();
+  else if(left&&Date.now()-left>3*3600e3){day=likelyDay();clearTemps();link()}
+});
+try{$('region').value=localStorage.getItem('region')||''}catch(e){}
+route();link();connect();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
