@@ -1,6 +1,6 @@
 // Keeps the app on the phone so it opens without a connection.
 // Change the number when you upload a new version of the files.
-const CACHE = 'ski-guide-1';
+const CACHE = 'ski-guide-2';
 const FILES = ['./', 'manifest.webmanifest', 'fonts/schibsted-grotesk.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
